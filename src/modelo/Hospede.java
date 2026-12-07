@@ -13,9 +13,11 @@ public class Hospede extends Pessoa {
     }
 
     public Reserva solicitarReserva(Salas sala, String data, int dias, int qtdPessoas) {
-        Reserva reserva = new Reserva(this, sala, data, dias, qtdPessoas);
+        return new Reserva(this, sala, data, dias, qtdPessoas);
+    }
+
+    void registrarReserva(Reserva reserva) {
         historicoReservas.add(reserva);
-        return reserva;
     }
 
     public void exibirHistorico() {

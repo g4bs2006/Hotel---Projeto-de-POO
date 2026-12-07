@@ -15,6 +15,9 @@ public class Recepcionista extends Funcionario {
         if (reserva == null || reserva.getHospede() == null || reserva.getSala() == null) {
             throw new ReservaInvalidaException("Reserva incompleta: hóspede ou sala não informados.");
         }
+        if (!reserva.isPendente()) {
+            throw new ReservaInvalidaException("Reserva não está pendente (status: " + reserva.getStatus() + ").");
+        }
         if (reserva.getDias() <= 0 || reserva.getQtdPessoas() <= 0) {
             throw new ReservaInvalidaException("Quantidade de dias ou de pessoas inválida para check-in.");
         }
@@ -35,6 +38,7 @@ public class Recepcionista extends Funcionario {
         }
 
         reserva.processarReserva();
+        reserva.getHospede().registrarReserva(reserva);
         System.out.println("[CHECK-IN] Realizado por " + nome + " para o hóspede " +
                 reserva.getHospede().getNome() + " na sala " + sala.getNumero() + ".");
     }
@@ -45,15 +49,16 @@ public class Recepcionista extends Funcionario {
         }
 
         Salas sala = reserva.getSala();
-        if (!sala.isOcupado()) {
-            throw new ReservaInvalidaException("A sala " + sala.getNumero() + " não está ocupada.");
+        if (!reserva.isAtiva()) {
+            throw new ReservaInvalidaException("Reserva da sala " + sala.getNumero() +
+                    " não está ativa (status: " + reserva.getStatus() + ").");
         }
 
         double valorTotal = sala.calculaPreco(reserva.getDias());
         reserva.encerrarReserva();
-        sala.desocupar();
 
         System.out.printf("[CHECK-OUT] Realizado por %s | Sala %d liberada | Total a pagar: R$ %.2f%n",
                 nome, sala.getNumero(), valorTotal);
+        sala.desocupar();
     }
 }

@@ -8,11 +8,15 @@ public class Reserva {
     private final int qtdPessoas;
     private final RegistroEstadia registro;
 
+    private static final String PENDENTE = "PENDENTE";
+    private static final String ATIVA = "ATIVA (CHECK-IN REALIZADO)";
+    private static final String FINALIZADA = "FINALIZADA (CHECK-OUT REALIZADO)";
+
     public static class RegistroEstadia {
         private String status;
 
         private RegistroEstadia() {
-            this.status = "PENDENTE";
+            this.status = PENDENTE;
         }
 
         public String getStatus() {
@@ -30,11 +34,19 @@ public class Reserva {
     }
 
     public void processarReserva() {
-        this.registro.status = "ATIVA (CHECK-IN REALIZADO)";
+        this.registro.status = ATIVA;
     }
 
     public void encerrarReserva() {
-        this.registro.status = "FINALIZADA (CHECK-OUT REALIZADO)";
+        this.registro.status = FINALIZADA;
+    }
+
+    public boolean isPendente() {
+        return PENDENTE.equals(registro.status);
+    }
+
+    public boolean isAtiva() {
+        return ATIVA.equals(registro.status);
     }
 
     public void exibirReserva() {
