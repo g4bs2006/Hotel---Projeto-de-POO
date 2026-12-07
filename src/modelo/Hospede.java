@@ -1,0 +1,35 @@
+package modelo;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Hospede extends Pessoa {
+    private final List<Reserva> historicoReservas;
+
+    public Hospede(String nome, String cpf, String telefone, String email) {
+        super(nome, cpf, telefone, email);
+        this.historicoReservas = new ArrayList<>();
+    }
+
+    public Reserva solicitarReserva(Salas sala, String data, int dias, int qtdPessoas) {
+        Reserva reserva = new Reserva(this, sala, data, dias, qtdPessoas);
+        historicoReservas.add(reserva);
+        return reserva;
+    }
+
+    public void exibirHistorico() {
+        System.out.println("========= Histórico de Reservas de " + nome + " =========");
+        if (historicoReservas.isEmpty()) {
+            System.out.println("Nenhuma reserva registrada.");
+            return;
+        }
+        for (Reserva r : historicoReservas) {
+            r.exibirReserva();
+        }
+    }
+
+    public List<Reserva> getHistoricoReservas() {
+        return Collections.unmodifiableList(historicoReservas);
+    }
+}
